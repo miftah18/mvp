@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html, body {
+    @apply bg-bg text-text font-mono;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-surface; }
+  ::-webkit-scrollbar-thumb { @apply bg-border rounded; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-dim; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 cursor-pointer border select-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent border-accent text-bg hover:opacity-90 active:scale-95;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent border-border text-dim hover:text-text hover:border-dim;
+  }
+  .btn-danger {
+    @apply btn bg-danger/20 border-danger/50 text-danger hover:bg-danger/30;
+  }
+  .btn-success {
+    @apply btn bg-success/20 border-success/50 text-success hover:bg-success/30;
+  }
+  .card {
+    @apply bg-surface border border-border rounded-xl p-5;
+  }
+  .input {
+    @apply bg-muted border border-border rounded-lg px-3 py-2 text-sm text-text placeholder-dim/60 focus:outline-none focus:border-accent/60 transition-colors w-full font-mono;
+  }
+  .badge {
+    @apply inline-block text-xs px-2 py-0.5 rounded-full border;
+  }
+  .badge-success { @apply badge bg-success/20 border-success/30 text-success; }
+  .badge-danger  { @apply badge bg-danger/20 border-danger/30 text-danger; }
+  .badge-accent  { @apply badge bg-accent/20 border-accent/30 text-accent; }
+  .badge-dim     { @apply badge bg-muted border-border text-dim; }
+}
